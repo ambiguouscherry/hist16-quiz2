@@ -1,0 +1,413 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>HIST 16 Quiz #2 Review</title>
+<meta name="claude:search" content="A study game for a history quiz on African American history from the American Revolution to the civil rights movement. Flip flashcards, match terms to their significance, take a multiple-choice quiz, and practice identification answers. Like Quizlet-style flashcards and a self-quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap">
+<style>
+/* Layout: a single study desk column; mode tabs on top, one working surface below. */
+:root{
+  --bg:#eef0f3; --surface:#ffffff; --ink:#1b2130; --muted:#5a6275; --line:#d4d8e0;
+  --accent:#2c3f7a; --accent-soft:#e2e7f4; --gold:#9a6a12; --gold-soft:#f5ead2;
+  --good:#2f6b46; --good-soft:#e1f0e6; --bad:#9b3434; --bad-soft:#f6e3e3;
+  --display:"Newsreader", Georgia, "Times New Roman", serif;
+  --ui:"IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151d; --surface:#1b202b; --ink:#e7e9ef; --muted:#9aa1b2; --line:#2e3545;
+  --accent:#9fb2ec; --accent-soft:#252f4b; --gold:#e0b25a; --gold-soft:#3a2f18;
+  --good:#7fcb9a; --good-soft:#1c3427; --bad:#ec9a9a; --bad-soft:#3d2224; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151d; --surface:#1b202b; --ink:#e7e9ef; --muted:#9aa1b2; --line:#2e3545;
+  --accent:#9fb2ec; --accent-soft:#252f4b; --gold:#e0b25a; --gold-soft:#3a2f18;
+  --good:#7fcb9a; --good-soft:#1c3427; --bad:#ec9a9a; --bad-soft:#3d2224; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.5;padding:0 16px}
+.wrap{max-width:860px;margin:0 auto;padding-block:28px 64px;display:flex;flex-direction:column;gap:22px}
+header h1{font-size:clamp(28px,5vw,40px);font-weight:600;margin:0;line-height:1.1;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.eyebrow{font-family:var(--ui);text-transform:uppercase;letter-spacing:.09em;font-size:12px;color:var(--gold);font-weight:600}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line)}
+.tab{font-family:var(--ui);font-size:15px;font-weight:500;background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;color:var(--muted)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:var(--ui);font-size:14px;color:var(--muted)}
+.bar select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.bar .spacer{flex:1}
+.btn{font-family:var(--ui);font-size:15px;font-weight:500;padding:9px 16px;border-radius:6px;border:1px solid var(--line);background:var(--surface)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn:hover{border-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{font-family:var(--ui);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+
+/* Flashcards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-height:270px;padding:28px;display:flex;flex-direction:column;gap:14px;justify-content:center;align-items:center;text-align:center;width:100%}
+.card .term{font-size:clamp(26px,5vw,38px);font-weight:600;line-height:1.15;text-wrap:balance}
+.card .def{max-width:58ch;text-align:left}
+.card .why{max-width:58ch;text-align:left;font-style:italic;color:var(--muted);font-size:15.5px;border-top:1px solid var(--line);padding-top:12px}
+.hint{font-family:var(--ui);font-size:13px;color:var(--muted)}
+.meter{height:6px;background:var(--line);border-radius:99px;overflow:hidden;flex:1;min-width:120px}
+.meter i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+
+/* Quiz */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.q .prompt{font-size:19px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{background:var(--good-soft);border-color:var(--good);color:var(--ink)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.feedback{font-size:15.5px;border-left:3px solid var(--gold);padding:4px 0 4px 12px;color:var(--muted)}
+.score{font-variant-numeric:tabular-nums}
+
+/* Match */
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.tile{text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:15px;line-height:1.35;min-height:52px}
+.tile.t{font-weight:600;font-size:16px}
+.tile.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.tile.done{background:var(--good-soft);border-color:var(--good);opacity:.75;cursor:default}
+.tile.miss{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.tile.miss{animation:none}.meter i{transition:none}}
+@media (max-width:560px){.match{grid-template-columns:1fr}}
+
+/* Essays */
+.essay{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 24px;display:flex;flex-direction:column;gap:12px}
+.essay h3{margin:0;font-size:20px;font-weight:600;text-wrap:balance}
+.essay ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.essay .terms{display:flex;flex-wrap:wrap;gap:6px}
+.essay textarea{width:100%;min-height:110px;font:inherit;font-size:15.5px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.essay .num{font-family:var(--ui);font-weight:600;color:var(--gold);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.done-panel{text-align:center;padding:30px;background:var(--surface);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.done-panel .big{font-size:44px;font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">HIST 16 · Quiz #2 · Tue 12/15, 3:30–5:00pm</div>
+    <h1>From the Revolution to the Freedom Movement</h1>
+    <p>Every key term on the Quiz #2 study guide, each with one sentence on its historical significance. The quiz is multiple choice plus identifications: flip the cards, match, quiz yourself, then practice IDs in your own words.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-mode="cards" aria-selected="true">Flashcards</button>
+    <button class="tab" role="tab" data-mode="match" aria-selected="false">Match</button>
+    <button class="tab" role="tab" data-mode="quiz" aria-selected="false">Quiz</button>
+    <button class="tab" role="tab" data-mode="essay" aria-selected="false">ID practice</button>
+  </nav>
+
+  <div class="bar" id="filterBar">
+    <label for="topic">Topic</label>
+    <select id="topic">
+      <option value="all">All terms</option>
+      <option value="rev">American Revolution</option>
+      <option value="sect">The Sectional Crisis</option>
+      <option value="cw">The Civil War</option>
+      <option value="recon">Reconstruction</option>
+      <option value="jc">Post-Reconstruction Jim Crow</option>
+      <option value="gild">Gilded Era & challenges to white supremacy</option>
+      <option value="harlem">Harlem Renaissance</option>
+      <option value="dep">Great Depression</option>
+      <option value="ww2">WWII</option>
+      <option value="free">The Long Freedom Movement</option>
+    </select>
+    <span class="spacer"></span>
+    <span id="status"></span>
+  </div>
+
+  <main id="stage"></main>
+</div>
+
+<script>
+// Quiz #2 (Weeks 7–15). d = what it is and why it matters, in one sentence. Terms follow the study guide;
+// spellings corrected where the guide has a typo (Madam C.J. Walker, Dred Scott v. Sandford).
+const TERMS = [
+  // American Revolution
+  {t:"Crispus Attucks", c:"rev", d:"A sailor of African and Native American descent killed in the Boston Massacre (1770), remembered as the first person to die for the American Revolution and later held up by Black abolitionists as proof of Black patriotism.", w:""},
+  {t:"Loyalists", c:"rev", d:"Colonists who sided with Britain; because British officers like Lord Dunmore (1775) promised freedom to enslaved people who joined them, thousands of Black Loyalists found freedom by fighting for the Crown and leaving with the British in 1783.", w:""},
+  {t:"Patriots", c:"rev", d:"Colonists who fought for independence, including about 5,000 Black soldiers, whose service exposed the contradiction of a revolution for liberty that kept slavery legal.", w:""},
+  {t:"Three-Fifths Compromise", c:"rev", d:"The 1787 Constitution's rule counting three-fifths of enslaved people toward a state's population, which gave slaveholding states extra seats in Congress and votes for president.", w:""},
+  // Sectional Crisis
+  {t:"Manifest Destiny", c:"sect", d:"The 1840s belief that the U.S. was destined to expand across the continent; every new territory reopened the fight over whether slavery would spread west.", w:""},
+  {t:"Sectional Crisis", c:"sect", d:"The deepening conflict between North and South over the expansion of slavery from the 1840s to 1861, which ended in secession and the Civil War.", w:""},
+  {t:"Missouri Compromise (1820)", c:"sect", d:"Admitted Missouri as a slave state and Maine as a free state and banned slavery in the Louisiana Purchase north of 36°30′, keeping a fragile balance until 1854.", w:""},
+  {t:"Compromise of 1850", c:"sect", d:"Admitted California as a free state and ended the slave trade in Washington, D.C., but included a harsh new Fugitive Slave Law that turned many Northerners against slavery.", w:""},
+  {t:"Fugitive Slave Law (1850)", c:"sect", d:"Forced Northern officials and citizens to help return freedom seekers and denied the accused a jury trial, putting even free Black Northerners in danger and pushing many to flee to Canada.", w:""},
+  {t:"Uncle Tom's Cabin", c:"sect", d:"Harriet Beecher Stowe's 1852 antislavery novel, a bestseller that made slavery's cruelty real to Northern readers and hardened sectional anger.", w:""},
+  {t:"Anthony Burns", c:"sect", d:"A freedom seeker arrested in Boston in 1854 and marched back to slavery under federal guard despite mass protests, showing Northerners the Fugitive Slave Law at work.", w:""},
+  {t:"Caning of Charles Sumner", c:"sect", d:"In 1856 South Carolina congressman Preston Brooks beat antislavery senator Charles Sumner unconscious on the Senate floor, a sign the slavery debate had turned violent.", w:""},
+  {t:"John Brown (Harpers Ferry & Bleeding Kansas)", c:"sect", d:"A radical abolitionist who killed proslavery settlers in Kansas (1856) and raided the federal arsenal at Harpers Ferry (1859) to start a slave revolt; hanged, he became a martyr in the North and a symbol of Northern aggression in the South.", w:""},
+  {t:"Kansas-Nebraska Act (1854)", c:"sect", d:"Let settlers vote on slavery in Kansas and Nebraska (popular sovereignty), repealing the Missouri Compromise line and setting off \"Bleeding Kansas\" and the rise of the Republican Party.", w:""},
+  {t:"Dred Scott v. Sandford (1857)", c:"sect", d:"The Supreme Court ruled that Black Americans were not citizens and that Congress could not ban slavery in the territories, outraging the North and pushing the nation toward war.", w:""},
+  // Civil War
+  {t:"The Civil War", c:"cw", d:"The 1861–1865 war that began over preserving the Union and became a war to end slavery, with about 180,000 Black men serving in the Union Army.", w:""},
+  {t:"Election of 1860", c:"cw", d:"Abraham Lincoln won on a platform against slavery's expansion without a single Southern electoral vote, and South Carolina and the Deep South seceded in response.", w:""},
+  {t:"Confiscation Acts (1861 & 1862)", c:"cw", d:"Laws letting the Union seize Confederate property, including enslaved people used for the war (1861), and freeing enslaved people of rebels who reached Union lines (1862): early steps toward emancipation.", w:""},
+  {t:"Emancipation Proclamation", c:"cw", d:"Lincoln's January 1, 1863 order freeing enslaved people in Confederate-held areas and opening the Union Army to Black soldiers, which turned the war into a war for freedom.", w:""},
+  {t:"Field Order No. 15", c:"cw", d:"General Sherman's January 1865 order setting aside coastal land in South Carolina, Georgia and Florida in plots of up to 40 acres for freed families (\"40 acres and a mule\"), later reversed by President Johnson.", w:""},
+  {t:"Susie King Taylor", c:"cw", d:"A formerly enslaved woman who served with a Black Union regiment as a nurse, laundress and teacher, and the only Black woman to publish a memoir of her Civil War service (1902).", w:""},
+  {t:"Lost Cause Myth", c:"cw", d:"The postwar Southern story that the Confederacy fought for states' rights, not slavery, and that slavery was benign; it shaped textbooks and monuments and was used to justify Jim Crow.", w:""},
+  {t:"13th Amendment", c:"cw", d:"Abolished slavery in 1865, except as punishment for a crime, a loophole later used for convict leasing.", w:""},
+  // Reconstruction
+  {t:"Lincoln's Reconstruction Plan", c:"recon", d:"The lenient 1863 \"Ten Percent Plan\": a Confederate state could rejoin once 10% of its 1860 voters swore loyalty and accepted emancipation, with little said about freedpeople's rights.", w:""},
+  {t:"Johnson's Reconstruction Plan", c:"recon", d:"Andrew Johnson's 1865 plan pardoned most Confederates and let Southern states return quickly, and those states passed Black Codes to control freedpeople.", w:""},
+  {t:"Congressional (Radical) Reconstruction", c:"recon", d:"Starting in 1867, Congress put the South under military rule and required new constitutions with Black male suffrage, leading to hundreds of Black officeholders.", w:""},
+  {t:"14th Amendment", c:"recon", d:"Ratified in 1868, it made everyone born in the U.S. a citizen and promised equal protection of the laws, overturning Dred Scott and later grounding Brown v. Board.", w:""},
+  {t:"15th Amendment", c:"recon", d:"Ratified in 1870, it barred denying the vote because of race, color or previous servitude, though Southern states soon got around it with poll taxes and literacy tests.", w:""},
+  {t:"Freedmen's Bureau", c:"recon", d:"The federal agency (1865–1872) that gave freedpeople food, legal help and labor contracts and helped found Black schools and colleges such as Howard and Fisk.", w:""},
+  {t:"Ku Klux Klan (Reconstruction)", c:"recon", d:"A terrorist group founded by Confederate veterans in 1865–66 that used murder and intimidation against Black voters and Republicans to overthrow Reconstruction.", w:""},
+  {t:"Hayes-Tilden Compromise (1877)", c:"recon", d:"Settled the disputed 1876 election by giving Rutherford B. Hayes the presidency in exchange for pulling federal troops out of the South, which ended Reconstruction.", w:""},
+  {t:"Blanche K. Bruce", c:"recon", d:"A formerly enslaved man who represented Mississippi in the U.S. Senate (1875–1881), the first Black senator to serve a full term.", w:""},
+  {t:"Hiram Revels", c:"recon", d:"Mississippi's senator from 1870, the first Black American to serve in the U.S. Senate.", w:""},
+  {t:"Robert Smalls", c:"recon", d:"An enslaved pilot who in 1862 steered the Confederate ship Planter out of Charleston to the Union fleet, freeing himself and his family, and later served five terms in Congress from South Carolina.", w:""},
+  {t:"Disenfranchisement", c:"recon", d:"The post-Reconstruction stripping of Black men's voting rights through laws and violence; in Louisiana, registered Black voters fell from about 130,000 in 1896 to about 1,300 in 1904.", w:""},
+  {t:"Grandfather clause", c:"recon", d:"Exempted men from voting tests if their grandfathers could vote before 1867, which in practice exempted only white men; struck down in 1915.", w:""},
+  {t:"Understanding clauses", c:"recon", d:"Let registrars require a would-be voter to \"understand\" or explain part of the state constitution, so white registrars could pass white applicants and fail Black ones.", w:""},
+  {t:"Poll taxes", c:"recon", d:"A fee to vote that kept poor Black (and poor white) Southerners from the polls; banned in federal elections by the 24th Amendment (1964).", w:""},
+  {t:"Literacy tests", c:"recon", d:"Reading tests that white registrars gave unfairly to block Black voters, until the Voting Rights Act of 1965 suspended them.", w:""},
+  // Jim Crow
+  {t:"Plessy v. Ferguson (1896)", c:"jc", d:"The Supreme Court upheld segregated railroad cars as \"separate but equal,\" giving Jim Crow laws legal cover until Brown v. Board in 1954.", w:""},
+  {t:"Racial etiquette", c:"jc", d:"Unwritten Jim Crow rules that required Black Southerners to show deference to white people, such as stepping aside or using titles; breaking them could bring violence or lynching.", w:""},
+  {t:"Segregation", c:"jc", d:"The legal and customary separation of Black and white people in schools, transportation and public places, which marked Black Americans as second-class citizens.", w:""},
+  {t:"Jim Crow", c:"jc", d:"The system of segregation laws, disenfranchisement and customs that ruled the South from the end of Reconstruction to the 1960s, named after a minstrel-show character.", w:""},
+  {t:"Colored Farmers' Alliance", c:"jc", d:"Founded in Texas in 1886, it organized Black farmers and sharecroppers against debt and low cotton prices and became one of the largest Black organizations of its time before violence crushed it.", w:""},
+  {t:"Southern Democratic rule", c:"jc", d:"After 1877 white Democrats (\"Redeemers\") retook Southern governments, cut public services and wrote disenfranchising constitutions, creating a one-party \"Solid South.\"", w:""},
+  {t:"Lynching", c:"jc", d:"Murder by mobs without trial, used to terrorize Black communities; thousands of Black Americans were lynched between the 1880s and 1950s, and activists like Ida B. Wells and the NAACP fought it.", w:""},
+  // Gilded Era
+  {t:"Hampton Model", c:"gild", d:"The industrial-education approach of Hampton Institute (1868): trades, manual labor and discipline instead of a classical or political education; Booker T. Washington carried it to Tuskegee.", w:""},
+  {t:"Samuel Chapman Armstrong", c:"gild", d:"A white Union general and Freedmen's Bureau officer who founded Hampton Institute in 1868 and mentored Booker T. Washington.", w:""},
+  {t:"Maggie Lena Walker", c:"gild", d:"The first woman of any race to charter a bank in the U.S. (St. Luke Penny Savings Bank, Richmond, 1903), a model of Black economic self-help.", w:""},
+  {t:"Madam C.J. Walker", c:"gild", d:"A hair-care entrepreneur often called the first self-made female millionaire in America; she employed thousands of Black women as sales agents and funded anti-lynching work.", w:"The study guide spells her name \"Walter.\""},
+  {t:"Booker T. Washington", c:"gild", d:"Founder of Tuskegee (1881) whose 1895 Atlanta Compromise speech urged Black Southerners to focus on vocational training and economic progress before demanding civil rights.", w:""},
+  {t:"Tuskegee University", c:"gild", d:"The Alabama school Booker T. Washington founded in 1881 for industrial education, later home to George Washington Carver and the training ground of the Tuskegee Airmen.", w:""},
+  {t:"W.E.B. Du Bois", c:"gild", d:"Scholar and activist, the first Black American to earn a Harvard PhD, who rejected Washington's accommodation, demanded full civil rights, co-founded the NAACP and edited The Crisis.", w:""},
+  {t:"The Talented Tenth", c:"gild", d:"Du Bois's 1903 idea that a college-educated tenth of Black Americans should lead the race, a direct challenge to Washington's focus on industrial training.", w:""},
+  {t:"The Souls of Black Folk", c:"gild", d:"Du Bois's 1903 book of essays that introduced the veil and double consciousness and openly criticized Booker T. Washington.", w:""},
+  {t:"The Veil", c:"gild", d:"Du Bois's image for the color line that separates Black and white America and keeps white people from seeing Black people as full human beings.", w:""},
+  {t:"Double consciousness", c:"gild", d:"Du Bois's term for the \"two-ness\" of being both Black and American, always seeing yourself through the eyes of a world that looks on in contempt.", w:""},
+  {t:"The Niagara Movement", c:"gild", d:"A 1905 meeting of Black activists led by Du Bois and William Monroe Trotter that demanded full civil rights, rejected Washington's approach and paved the way for the NAACP.", w:""},
+  {t:"The NAACP", c:"gild", d:"Founded in 1909 by Black and white reformers including Du Bois and Ida B. Wells, it fought lynching and segregation in the courts, a strategy that led to Brown v. Board.", w:""},
+  {t:"The Crisis", c:"gild", d:"The NAACP's magazine, edited by Du Bois from 1910, which published protest journalism and many Harlem Renaissance writers.", w:""},
+  {t:"The Urban League", c:"gild", d:"Founded in 1910 to help Black Southerners arriving in Northern cities find jobs, housing and social services.", w:""},
+  {t:"Black women & the club movement", c:"gild", d:"Black women organized local clubs for education, health, suffrage and anti-lynching work, building community power when they were shut out of politics.", w:""},
+  {t:"The NACW", c:"gild", d:"The National Association of Colored Women (1896), led first by Mary Church Terrell under the motto \"Lifting as We Climb,\" which united Black women's clubs nationally.", w:""},
+  // Harlem Renaissance
+  {t:"Alain Locke", c:"harlem", d:"Howard philosopher and the first Black Rhodes Scholar, whose 1925 anthology The New Negro made him the \"dean\" of the Harlem Renaissance.", w:""},
+  {t:"The New Negro", c:"harlem", d:"Locke's 1925 anthology and the idea it named: a proud, self-assertive Black identity replacing old stereotypes, centered in Harlem.", w:""},
+  {t:"The Great Migration", c:"harlem", d:"The movement of millions of Black Southerners to Northern and Western cities starting in the 1910s, escaping Jim Crow and violence for industrial jobs, which reshaped American cities and politics.", w:""},
+  {t:"Gender & the Great Migration", c:"harlem", d:"Black women migrated for work and safety, including escape from sexual violence, but were mostly limited to domestic service, and they built the churches and clubs that anchored new communities.", w:""},
+  {t:"The Harlem Renaissance", c:"harlem", d:"The 1920s–30s flowering of Black literature, music and art in Harlem (Langston Hughes, Zora Neale Hurston, Claude McKay) that expressed New Negro pride.", w:""},
+  {t:"Birth of a Nation", c:"harlem", d:"D.W. Griffith's 1915 film glorifying the Klan and portraying Black men as threats; the NAACP protested it, and it helped inspire the Klan's rebirth.", w:""},
+  {t:"Rebirth of the KKK", c:"harlem", d:"Revived in 1915 at Stone Mountain, Georgia, the second Klan grew to millions of members nationwide by the mid-1920s, targeting Black Americans, immigrants, Catholics and Jews.", w:""},
+  {t:"The Jazz Age", c:"harlem", d:"The 1920s, named for jazz, a Black musical form that spread north from New Orleans with the Great Migration (Louis Armstrong, Duke Ellington) and remade American popular culture.", w:""},
+  {t:"Walter White", c:"harlem", d:"An NAACP leader who used his light skin to pass as white while investigating lynchings and race riots, then led the NAACP from 1931 to 1955.", w:""},
+  {t:"Brotherhood of Sleeping Car Porters", c:"harlem", d:"The first major Black labor union, organized in 1925 by A. Philip Randolph, which won a contract from the Pullman Company in 1937.", w:""},
+  {t:"Pullman Porters & Palace Car Company", c:"harlem", d:"The Pullman Company hired Black men as sleeping-car porters for long hours and low pay; porters became a respected Black middle class, carried Black newspapers south, and organized a union.", w:""},
+  {t:"A. Philip Randolph", c:"harlem", d:"Labor and civil rights leader who organized the Brotherhood of Sleeping Car Porters, forced Executive Order 8802 in 1941, and directed the 1963 March on Washington.", w:""},
+  {t:"Zora Neale Hurston", c:"harlem", d:"Harlem Renaissance novelist and anthropologist, author of Their Eyes Were Watching God (1937), who celebrated Southern Black folk culture and women's voices.", w:""},
+  // Great Depression
+  {t:"Origins of the Great Depression", c:"dep", d:"The 1929 stock market crash, bank failures and a long farm crisis set off the Depression, and Black workers, \"last hired, first fired,\" faced far higher unemployment than whites.", w:""},
+  {t:"Migration & the Great Depression", c:"dep", d:"Migration north slowed when city jobs vanished, but collapsing Southern farming (and New Deal crop cuts) still pushed many Black sharecroppers off the land.", w:""},
+  {t:"Oscar De Priest", c:"dep", d:"Elected from Chicago in 1928, the first Black congressman of the 20th century and the first from a Northern state, a sign of migrants' new political power.", w:""},
+  {t:"Colored Merchants Association", c:"dep", d:"A cooperative of Black-owned grocery stores, begun in 1928 through the National Negro Business League, that bought together to compete with chain stores; it collapsed in the Depression.", w:""},
+  {t:"Scottsboro Boys", c:"dep", d:"Nine Black teenagers falsely accused of raping two white women in Alabama in 1931; their rushed trials became a national cause and led to Supreme Court rulings on the right to counsel and on keeping Black people off juries.", w:""},
+  {t:"International Labor Defense", c:"dep", d:"The Communist Party's legal arm, which took over the Scottsboro defense and drew Black Americans' attention to the party as a fighter against racism.", w:""},
+  {t:"African Americans & the Communist Party", c:"dep", d:"In the 1930s the Communist Party organized the unemployed and sharecroppers, fought evictions and lynching and defended Scottsboro, winning some Black support as one of the few groups demanding racial equality.", w:""},
+  {t:"The Tuskegee Study", c:"dep", d:"From 1932 to 1972 the U.S. Public Health Service watched hundreds of Black men in Alabama with syphilis go untreated, even after penicillin, which led to informed-consent rules and lasting distrust of medicine.", w:""},
+  {t:"Committee for Industrial Organization (CIO)", c:"dep", d:"Formed in 1935 to organize whole industries regardless of skill, it recruited Black workers in steel, auto and meatpacking when most AFL unions shut them out.", w:""},
+  {t:"Angelo Herndon", c:"dep", d:"A young Black Communist organizer convicted under an old Georgia insurrection law for leading an interracial hunger march in Atlanta (1932); the Supreme Court overturned his conviction in 1937.", w:""},
+  {t:"African Americans and the New Deal", c:"dep", d:"New Deal relief helped Black families but often discriminated (Social Security excluded farm and domestic workers), yet Black voters shifted to the Democrats and FDR's \"Black Cabinet\" gave them a voice.", w:""},
+  // WWII
+  {t:"Tuskegee Airmen (the Red Tails)", c:"ww2", d:"The first Black military pilots, trained at Tuskegee, who escorted bombers over Europe with distinction and helped make the case for desegregating the military (1948).", w:""},
+  {t:"A. Philip Randolph & the March on Washington (1941)", c:"ww2", d:"Randolph threatened to lead 100,000 Black workers to Washington to protest exclusion from defense jobs, forcing FDR to act and showing the power of mass protest.", w:""},
+  {t:"Executive Order 8802", c:"ww2", d:"FDR's 1941 order banning racial discrimination in defense industries and government and creating the Fair Employment Practice Committee, the first federal action against job discrimination since Reconstruction.", w:""},
+  // Long Freedom Movement
+  {t:"Brown v. Board of Education", c:"free", d:"The Supreme Court's unanimous 1954 ruling that school segregation is unconstitutional, overturning \"separate but equal\" in education.", w:""},
+  {t:"Thurgood Marshall", c:"free", d:"The NAACP lawyer who argued and won Brown v. Board and later became the first Black Supreme Court justice (1967).", w:""},
+  {t:"Rosa Parks", c:"free", d:"NAACP activist whose arrest for refusing to give up her bus seat in Montgomery on December 1, 1955 sparked the bus boycott.", w:""},
+  {t:"Montgomery Bus Boycott", c:"free", d:"A 381-day boycott of Montgomery's buses (1955–56) that ended bus segregation there and launched Martin Luther King Jr. and mass nonviolent protest.", w:""},
+  {t:"Martin Luther King Jr.", c:"free", d:"Baptist minister who led the Montgomery boycott and the SCLC, gave the \"I Have a Dream\" speech, and became the movement's leading voice for nonviolence until his assassination in 1968.", w:""},
+  {t:"SCLC", c:"free", d:"The Southern Christian Leadership Conference (1957), led by King and Black ministers, which organized nonviolent campaigns through churches, such as Birmingham and Selma.", w:""},
+  {t:"Sit-ins", c:"free", d:"Beginning with four Black college students at a Greensboro lunch counter on February 1, 1960, sit-ins spread across the South, desegregated lunch counters and gave rise to SNCC.", w:""},
+  {t:"SNCC", c:"free", d:"The Student Nonviolent Coordinating Committee (1960), founded with Ella Baker's guidance, which led grassroots voter registration and Freedom Rides and later turned toward Black Power.", w:""},
+  {t:"Nonviolent resistance", c:"free", d:"Protest without striking back, drawn from Gandhi and Christian ethics, which exposed segregationist violence to the nation and won public support.", w:""},
+  {t:"Freedom Rides", c:"free", d:"Interracial bus trips through the South in 1961 to test desegregation of interstate travel; riders were beaten and a bus was burned, and the federal government then enforced desegregated terminals.", w:""},
+  {t:"March on Washington (1963)", c:"free", d:"About 250,000 people marched for jobs and freedom, where King gave the \"I Have a Dream\" speech, building support for the Civil Rights Act.", w:""},
+  {t:"Civil Rights Act of 1964", c:"free", d:"Outlawed segregation in public places and discrimination in employment, legally ending Jim Crow.", w:""},
+  {t:"Voting Rights Act of 1965", c:"free", d:"Passed after Selma, it suspended literacy tests and sent federal oversight to Southern voter registration, and Black voter registration rose sharply.", w:""},
+  {t:"Black Power", c:"free", d:"A mid-1960s call, popularized by Stokely Carmichael in 1966, for Black pride, self-defense and political and economic control of Black communities.", w:""}
+];
+
+const CAT_LABEL = {rev:"American Revolution", sect:"Sectional Crisis", cw:"Civil War", recon:"Reconstruction", jc:"Jim Crow",
+  gild:"Gilded Era", harlem:"Harlem Renaissance", dep:"Great Depression", ww2:"WWII", free:"Freedom Movement"};
+const $ = s => document.querySelector(s);
+const stage = $("#stage"), status = $("#status");
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => s.replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const store = {
+  get(k,f){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):f; }catch(e){ return f; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+let known = new Set(store.get("h16q2-known", []));
+let mode = "cards";
+const pool = () => { const c=$("#topic").value; return c==="all"?TERMS:TERMS.filter(x=>x.c===c); };
+
+/* ---------- Flashcards ---------- */
+let deck=[], idx=0, flipped=false;
+function startCards(){ deck = shuffle(pool().filter(x=>!known.has(x.t))); if(!deck.length) deck=[]; idx=0; flipped=false; renderCards(); }
+function renderCards(){
+  const all = pool(), k = all.filter(x=>known.has(x.t)).length;
+  status.innerHTML = `<span class="score">${k} / ${all.length} known</span>`;
+  if (!deck.length || idx>=deck.length){
+    stage.innerHTML = `<div class="done-panel"><div class="eyebrow">Deck complete</div><div class="big">${k} / ${all.length}</div><p>${k===all.length?"You marked every term in this topic as known.":"Go through the terms you're still learning again."}</p><div class="row"><button class="btn primary" id="again">Review remaining</button><button class="btn" id="reset">Reset progress</button></div></div>`;
+    $("#again").onclick = startCards;
+    $("#reset").onclick = () => { pool().forEach(x=>known.delete(x.t)); store.set("h16q2-known",[...known]); startCards(); };
+    return;
+  }
+  const x = deck[idx];
+  stage.innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="bar"><span>Card ${idx+1} of ${deck.length}</span><div class="meter"><i style="width:${(k/all.length*100).toFixed(0)}%"></i></div></div>
+      <button class="card" id="card" aria-label="Flip card">
+        <span class="chip">${CAT_LABEL[x.c]}</span>
+        ${flipped
+          ? `<div class="term" style="font-size:22px">${esc(x.t)}</div><div class="def">${esc(x.d)}</div>${x.w?`<div class="why">${esc(x.w)}</div>`:""}`
+          : `<div class="term">${esc(x.t)}</div><div class="hint">Say the definition out loud, then tap to check</div>`}
+      </button>
+      <div class="row">
+        ${flipped
+          ? `<button class="btn" id="learn">Still learning</button><button class="btn primary" id="got">I knew it</button>`
+          : `<button class="btn primary" id="flip">Show definition</button>`}
+      </div>
+      <div class="hint" style="text-align:center">Keyboard: Space to flip · 1 still learning · 2 knew it</div>
+    </div>`;
+  $("#card").onclick = flip;
+  if (flipped){ $("#learn").onclick=()=>answer(false); $("#got").onclick=()=>answer(true); }
+  else $("#flip").onclick = flip;
+}
+function flip(){ flipped=!flipped; renderCards(); }
+function answer(ok){
+  const x = deck[idx];
+  if (ok){ known.add(x.t); } else { known.delete(x.t); }
+  store.set("h16q2-known",[...known]);
+  idx++; flipped=false; renderCards();
+}
+
+/* ---------- Match ---------- */
+let mSet=[], mSel=null, mDone=0, mMiss=0;
+function startMatch(){
+  mSet = shuffle(pool()).slice(0,6); mSel=null; mDone=0; mMiss=0;
+  const terms = shuffle(mSet), defs = shuffle(mSet);
+  stage.innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <p class="hint" style="margin:0">Tap a term, then the definition that fits it.</p>
+      <div class="match">
+        <div class="col">${terms.map(x=>`<button class="tile t" data-k="${esc(x.t)}" data-side="t">${esc(x.t)}</button>`).join("")}</div>
+        <div class="col">${defs.map(x=>`<button class="tile" data-k="${esc(x.t)}" data-side="d">${esc(x.d)}</button>`).join("")}</div>
+      </div>
+      <div class="row"><button class="btn" id="newRound">New round</button></div>
+    </div>`;
+  stage.querySelectorAll(".tile").forEach(b=>b.onclick=()=>pick(b));
+  $("#newRound").onclick = startMatch;
+  matchStatus();
+}
+function matchStatus(){ status.innerHTML = `<span class="score">${mDone} / ${mSet.length} matched · ${mMiss} misses</span>`; }
+function pick(b){
+  if (b.classList.contains("done")) return;
+  if (!mSel || mSel.dataset.side===b.dataset.side){
+    if (mSel) mSel.classList.remove("sel");
+    mSel = (mSel===b)?null:b; if (mSel) b.classList.add("sel"); return;
+  }
+  if (mSel.dataset.k===b.dataset.k){
+    [mSel,b].forEach(e=>{e.classList.remove("sel");e.classList.add("done");e.disabled=true;});
+    mDone++;
+  } else {
+    mMiss++;
+    [mSel,b].forEach(e=>{e.classList.remove("sel","miss");void e.offsetWidth;e.classList.add("miss");});
+  }
+  mSel=null; matchStatus();
+  if (mDone===mSet.length){
+    const end=document.createElement("div"); end.className="done-panel";
+    end.innerHTML=`<div class="eyebrow">Round complete</div><p style="margin:0">All six matched with ${mMiss} ${mMiss===1?"miss":"misses"}.</p><button class="btn primary" id="nextRound">Next round</button>`;
+    stage.firstElementChild.prepend(end); $("#nextRound").onclick=startMatch;
+  }
+}
+
+/* ---------- Quiz ---------- */
+let qs=[], qi=0, qRight=0, qMissed=[];
+function startQuiz(){
+  const p = pool(); qs = shuffle(p).slice(0, Math.min(10,p.length)).map(x=>{
+    const reverse = Math.random()<.5;
+    const distract = shuffle(TERMS.filter(y=>y.t!==x.t && (y.c===x.c || Math.random()<.3))).slice(0,3);
+    return {x, reverse, opts: shuffle([x,...distract])};
+  });
+  qi=0; qRight=0; qMissed=[]; renderQuiz();
+}
+function renderQuiz(){
+  status.innerHTML = `<span class="score">Score ${qRight} / ${qi}</span>`;
+  if (qi>=qs.length){
+    stage.innerHTML = `<div class="done-panel"><div class="eyebrow">Quiz finished</div><div class="big">${qRight} / ${qs.length}</div>
+      ${qMissed.length?`<div style="text-align:left;max-width:58ch"><p style="margin:0 0 6px"><strong>Review these:</strong></p><ul style="margin:0;padding-left:20px">${qMissed.map(x=>`<li><strong>${esc(x.t)}</strong>: ${esc(x.d)}</li>`).join("")}</ul></div>`:`<p style="margin:0">A perfect score on this topic.</p>`}
+      <button class="btn primary" id="retake">New quiz</button></div>`;
+    $("#retake").onclick=startQuiz; return;
+  }
+  const {x,reverse,opts} = qs[qi];
+  stage.innerHTML = `<div class="q">
+    <div class="bar"><span>Question ${qi+1} of ${qs.length}</span><span class="spacer"></span><span class="chip">${CAT_LABEL[x.c]}</span></div>
+    <div class="prompt">${reverse?`Which definition matches <strong>${esc(x.t)}</strong>?`:`Which term matches this description?<br><em>${esc(x.d)}</em>`}</div>
+    <div class="opts">${opts.map(o=>`<button class="opt" data-k="${esc(o.t)}">${esc(reverse?o.d:o.t)}</button>`).join("")}</div>
+    <div id="fb"></div></div>`;
+  stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const ok = b.dataset.k===x.t;
+    stage.querySelectorAll(".opt").forEach(o=>{ o.disabled=true; if(o.dataset.k===x.t) o.classList.add("right"); });
+    if (ok) qRight++; else { b.classList.add("wrong"); qMissed.push(x); }
+    $("#fb").innerHTML = `<div class="feedback"><strong>${ok?"Correct.":"Not quite."}</strong> ${esc(x.t)}: ${esc(x.d)} ${x.w?esc(x.w):""}</div>
+      <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" id="next">${qi+1<qs.length?"Next question":"See results"}</button></div>`;
+    status.innerHTML = `<span class="score">Score ${qRight} / ${qi+1}</span>`;
+    $("#next").onclick=()=>{qi++;renderQuiz();}; $("#next").focus();
+  });
+}
+
+/* ---------- ID practice ---------- */
+// The quiz has identification questions: write what the term is and why it matters, then compare.
+let drafts = store.get("h16q2-ids", {});
+function renderEssay(){
+  const p = pool();
+  status.textContent = `${p.length} terms`;
+  stage.innerHTML = `<div style="display:flex;flex-direction:column;gap:16px">
+    <p class="hint" style="margin:0">For each term, write who or what it is and why it matters, then reveal the answer to compare. Your answers save in this browser.</p>
+    ${p.map((e,i)=>`<section class="essay">
+      <div class="num">${esc(CAT_LABEL[e.c])}</div>
+      <h3>${esc(e.t)}</h3>
+      <label class="hint" for="draft${i}">Your ID</label>
+      <textarea id="draft${i}" data-k="${esc(e.t)}" placeholder="What it is, when, and its historical significance…">${esc(drafts[e.t]||"")}</textarea>
+      <div><button class="btn" data-reveal="${i}">Show answer</button></div>
+      <p hidden id="pts${i}" style="margin:0">${esc(e.d)}${e.w?` <em>${esc(e.w)}</em>`:""}</p>
+    </section>`).join("")}</div>`;
+  stage.querySelectorAll("textarea").forEach(t=>t.oninput=()=>{drafts[t.dataset.k]=t.value;store.set("h16q2-ids",drafts);});
+  stage.querySelectorAll("[data-reveal]").forEach(b=>b.onclick=()=>{
+    const el=$("#pts"+b.dataset.reveal); el.hidden=!el.hidden; b.textContent=el.hidden?"Show answer":"Hide answer";
+  });
+}
+
+/* ---------- Mode switching ---------- */
+function go(m){
+  mode=m;
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", t.dataset.mode===m));
+  
+  ({cards:startCards, match:startMatch, quiz:startQuiz, essay:renderEssay})[m]();
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(t.dataset.mode));
+$("#topic").onchange=()=>go(mode);
+document.addEventListener("keydown",e=>{
+  if (mode!=="cards" || e.target.tagName==="TEXTAREA") return;
+  if (e.code==="Space"){ e.preventDefault(); if(deck[idx]) flip(); }
+  if (flipped && e.key==="1") answer(false);
+  if (flipped && e.key==="2") answer(true);
+});
+go("cards");
+</script>
+
+</body></html>
